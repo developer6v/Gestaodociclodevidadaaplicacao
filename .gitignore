@@ -5,7 +5,11 @@ obj/
 *.suo
 .vs/
 
-# Configurações locais
+# Front-end
+node_modules/
+dist/
+
+# Configurações locais (senhas ficam só no .env)
 .env
 .env.*
 !.env.example
@@ -15,6 +19,8 @@ obj/
 .vscode/
 
 # Material de apoio (não faz parte do código)
+material/
 *.zip
 *.docx
 *.jpeg
+/*.pdf
