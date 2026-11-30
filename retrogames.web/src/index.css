@@ -1276,6 +1276,19 @@ legend.form-label {
   min-width: 420px;
 }
 
+/* No celular, os itens do pedido cabem na tela sem rolagem lateral:
+   a coluna Subtotal some (o total do pedido continua logo abaixo). */
+@media (max-width: 575.98px) {
+  .tabela-itens {
+    min-width: 0;
+    font-size: 0.92rem;
+  }
+
+  .tabela-itens > :not(caption) > * > * {
+    padding: 0.65rem 0.5rem;
+  }
+}
+
 .painel-tabela .table {
   min-width: 620px;
 }

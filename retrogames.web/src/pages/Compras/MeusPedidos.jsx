@@ -80,7 +80,7 @@ export default function MeusPedidos() {
                       <th scope="col" className="text-end">
                         Preço pago
                       </th>
-                      <th scope="col" className="text-end">
+                      <th scope="col" className="text-end d-none d-sm-table-cell">
                         Subtotal
                       </th>
                     </tr>
@@ -93,7 +93,7 @@ export default function MeusPedidos() {
                         </td>
                         <td className="text-end">{item.quantidade}</td>
                         <td className="text-end">{formatarPreco(item.precoUnitario)}</td>
-                        <td className="text-end">
+                        <td className="text-end d-none d-sm-table-cell">
                           {formatarPreco(item.subtotal ?? item.precoUnitario * item.quantidade)}
                         </td>
                       </tr>
