@@ -1,5 +1,10 @@
-// Capa gerada pelo próprio site: sem imagens de terceiros.
-// A cor vem da plataforma e o desenho em pixels vem do nome do jogo,
+import { useState } from 'react'
+
+import { obterUrlCapa } from '../lib/capas'
+
+// Capa do jogo. Quando existe foto em public/capas (veja lib/capas.js), mostra a foto.
+// Sem foto, ou se o arquivo não carregar, mostra a capa desenhada pelo próprio site:
+// a cor vem da plataforma e o desenho em pixels vem do nome do jogo,
 // então o mesmo jogo tem sempre a mesma capa.
 function gerarNumero(texto) {
   let numero = 7
@@ -33,7 +38,26 @@ function iniciais(nome) {
     .join('')
 }
 
-export default function CapaJogo({ nome, nomePlataforma, tamanho = 'media' }) {
+export default function CapaJogo({ id, nome, nomePlataforma, tamanho = 'media' }) {
+  const urlFoto = obterUrlCapa(id)
+  const [fotoFalhou, setFotoFalhou] = useState(false)
+
+  if (urlFoto && !fotoFalhou) {
+    return (
+      <div className={`capa-jogo capa-jogo-${tamanho} capa-jogo-foto`} aria-hidden="true">
+        {/* A mesma foto, desfocada, preenche o fundo: capas em pé e deitadas cabem sem corte. */}
+        <img className="capa-jogo-fundo" src={urlFoto} alt="" />
+        <img
+          className="capa-jogo-imagem"
+          src={urlFoto}
+          alt=""
+          loading="lazy"
+          onError={() => setFotoFalhou(true)}
+        />
+      </div>
+    )
+  }
+
   const matiz = gerarNumero(nomePlataforma) % 360
   const pixels = gerarPixels(nome)
 

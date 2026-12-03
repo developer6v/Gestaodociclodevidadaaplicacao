@@ -6,8 +6,43 @@ import Icone from '../../components/Icone.jsx'
 import { Carregando, EstadoVazio, MensagemErro } from '../../components/MensagensEstado.jsx'
 import Paginacao from '../../components/Paginacao.jsx'
 import { useConsulta } from '../../hooks/useConsulta'
+import { obterUrlCapa } from '../../lib/capas'
 
 const TAMANHO_PAGINA = 12
+
+// Capas que enfeitam a vitrine (ids de jogos dos dados de exemplo). Sem foto, a capa não aparece.
+const CAPAS_DA_VITRINE = [5, 7, 17].map(obterUrlCapa).filter(Boolean)
+
+// Filtro em botões: todas as opções ficam à vista e a escolhida fica marcada.
+// Substitui a caixa de seleção; cada botão informa o estado com aria-pressed.
+function FiltroOpcoes({ titulo, textoTodos, opcoes, valor, aoEscolher }) {
+  return (
+    <div className="filtro-opcoes" role="group" aria-label={titulo}>
+      <span className="filtro-opcoes-titulo">{titulo}</span>
+      <div className="filtro-opcoes-lista">
+        <button
+          type="button"
+          className="opcao-filtro"
+          aria-pressed={valor === ''}
+          onClick={() => aoEscolher('')}
+        >
+          {textoTodos}
+        </button>
+        {opcoes.map((opcao) => (
+          <button
+            key={opcao.id}
+            type="button"
+            className="opcao-filtro"
+            aria-pressed={valor === String(opcao.id)}
+            onClick={() => aoEscolher(String(opcao.id))}
+          >
+            {opcao.nome}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Catalogo() {
   // Os filtros ficam na URL: o link pode ser compartilhado e o Voltar do navegador funciona.
@@ -62,85 +97,68 @@ export default function Catalogo() {
   return (
     <>
       <section className="vitrine">
-        <p className="vitrine-chamada">Aperte start</p>
-        <h1 className="vitrine-titulo">Clássicos usados, prontos para jogar de novo</h1>
-        <p className="vitrine-texto">
-          Cartuchos e discos testados um a um. Escolha a plataforma, ache o seu jogo e leve para casa.
-        </p>
+        <div className="vitrine-conteudo">
+          <p className="vitrine-chamada">Aperte start</p>
+          <h1 className="vitrine-titulo">Clássicos usados, prontos para jogar de novo</h1>
+          <p className="vitrine-texto">
+            Cartuchos e discos testados um a um. Escolha a plataforma, ache o seu jogo e leve para casa.
+          </p>
+        </div>
+
+        {/* Enfeite: três capas da loja, só em telas largas. */}
+        <div className="vitrine-capas" aria-hidden="true">
+          {CAPAS_DA_VITRINE.map((url) => (
+            <img key={url} src={url} alt="" />
+          ))}
+        </div>
       </section>
 
       <section className="painel filtros" aria-label="Busca e filtros">
-        <form className="row g-3 align-items-end" onSubmit={aoBuscar} role="search">
-          <div className="col-12 col-lg-5">
-            <label htmlFor="busca" className="form-label">
-              Buscar por nome
-            </label>
-            <div className="input-group">
-              {/* key: quando a busca da URL muda (Voltar do navegador), o campo acompanha. */}
-              <input
-                key={busca}
-                id="busca"
-                name="busca"
-                type="search"
-                className="form-control"
-                placeholder="Ex.: corrida, aventura..."
-                defaultValue={busca}
-                maxLength={150}
-                autoComplete="off"
-              />
-              <button type="submit" className="btn btn-primary">
-                <Icone nome="busca" tamanho={18} />
-                Buscar
-              </button>
-            </div>
+        <form className="filtros-busca" onSubmit={aoBuscar} role="search">
+          <label htmlFor="busca" className="visually-hidden">
+            Buscar por nome
+          </label>
+          <div className="input-group">
+            {/* key: quando a busca da URL muda (Voltar do navegador), o campo acompanha. */}
+            <input
+              key={busca}
+              id="busca"
+              name="busca"
+              type="search"
+              className="form-control"
+              placeholder="Buscar por nome. Ex.: Mario, Sonic..."
+              defaultValue={busca}
+              maxLength={150}
+              autoComplete="off"
+            />
+            <button type="submit" className="btn btn-primary">
+              <Icone nome="busca" tamanho={18} />
+              Buscar
+            </button>
           </div>
-
-          <div className="col-12 col-sm-6 col-lg-3">
-            <label htmlFor="filtro-plataforma" className="form-label">
-              Plataforma
-            </label>
-            <select
-              id="filtro-plataforma"
-              className="form-select"
-              value={idPlataforma}
-              onChange={(evento) => alterarFiltro('idPlataforma', evento.target.value)}
-            >
-              <option value="">Todas as plataformas</option>
-              {(plataformas.dados ?? []).map((plataforma) => (
-                <option key={plataforma.id} value={plataforma.id}>
-                  {plataforma.nome}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="col-12 col-sm-6 col-lg-3">
-            <label htmlFor="filtro-genero" className="form-label">
-              Gênero
-            </label>
-            <select
-              id="filtro-genero"
-              className="form-select"
-              value={idGenero}
-              onChange={(evento) => alterarFiltro('idGenero', evento.target.value)}
-            >
-              <option value="">Todos os gêneros</option>
-              {(generos.dados ?? []).map((genero) => (
-                <option key={genero.id} value={genero.id}>
-                  {genero.nome}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {temFiltro && (
-            <div className="col-12 col-lg-1 d-grid">
-              <button type="button" className="btn btn-outline-primary" onClick={() => setParametros({})}>
-                Limpar
-              </button>
-            </div>
-          )}
         </form>
+
+        <FiltroOpcoes
+          titulo="Plataforma"
+          textoTodos="Todas"
+          opcoes={plataformas.dados ?? []}
+          valor={idPlataforma}
+          aoEscolher={(id) => alterarFiltro('idPlataforma', id)}
+        />
+
+        <FiltroOpcoes
+          titulo="Gênero"
+          textoTodos="Todos"
+          opcoes={generos.dados ?? []}
+          valor={idGenero}
+          aoEscolher={(id) => alterarFiltro('idGenero', id)}
+        />
+
+        {temFiltro && (
+          <button type="button" className="btn btn-outline-primary filtros-limpar" onClick={() => setParametros({})}>
+            Limpar filtros
+          </button>
+        )}
       </section>
 
       <section aria-label="Jogos à venda" aria-busy={jogos.carregando}>

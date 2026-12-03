@@ -10,12 +10,13 @@ export default function CardJogo({ jogo }) {
   return (
     <article className={`card card-jogo h-100 ${esgotado ? 'card-jogo-esgotado' : ''}`}>
       <div className="card-jogo-capa">
-        <CapaJogo nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} />
-        <span className="etiqueta etiqueta-plataforma">{jogo.nomePlataforma}</span>
+        <CapaJogo id={jogo.id} nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} />
         {esgotado && <span className="etiqueta etiqueta-esgotado">Esgotado</span>}
       </div>
 
       <div className="card-body d-flex flex-column">
+        {/* A plataforma fica fora da capa, para não cobrir a foto. */}
+        <span className="etiqueta etiqueta-plataforma card-jogo-plataforma">{jogo.nomePlataforma}</span>
         <h2 className="card-jogo-nome">{jogo.nome}</h2>
         <p className="card-jogo-meta">
           {jogo.anoLancamento} · {jogo.descricaoCondicao}

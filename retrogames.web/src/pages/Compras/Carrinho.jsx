@@ -117,7 +117,7 @@ export default function Carrinho() {
 
               return (
                 <li key={item.idJogo} className={`item-carrinho ${indisponivel ? 'item-indisponivel' : ''}`}>
-                  <CapaJogo nome={item.nome} nomePlataforma={item.nomePlataforma} tamanho="pequena" />
+                  <CapaJogo id={item.idJogo} nome={item.nome} nomePlataforma={item.nomePlataforma} tamanho="pequena" />
 
                   <div className="item-carrinho-dados">
                     <Link to={`/jogos/${item.idJogo}`} className="item-carrinho-nome">

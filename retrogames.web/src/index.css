@@ -162,32 +162,31 @@ body {
   text-decoration: underline;
 }
 
-/* --- Cabeçalho e menu --------------------------------------------------- */
+/* --- Topo e menu flutuante ---------------------------------------------- */
 
-.cabecalho {
-  position: sticky;
-  top: 0;
-  z-index: 1020;
-  background: rgba(18, 17, 42, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 3px solid var(--rg-amarelo);
+/* Topo: marca à esquerda, conta à direita. Rola junto com a página. */
+.topo {
+  padding: 0.75rem 0 0.5rem;
 }
 
-.navbar {
-  --bs-navbar-padding-y: 0.6rem;
-  --bs-navbar-color: var(--rg-texto);
-  --bs-navbar-hover-color: var(--rg-amarelo);
-  --bs-navbar-active-color: var(--rg-amarelo);
-  --bs-navbar-toggler-border-color: var(--rg-borda);
-  --bs-navbar-nav-link-padding-x: 0.9rem;
+.topo-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-.navbar-brand {
+.topo-marca {
   display: inline-flex;
   align-items: center;
   min-height: var(--rg-toque);
-  padding: 0;
-  margin-right: 1.25rem;
+  text-decoration: none;
+}
+
+.topo-conta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .logo {
@@ -207,28 +206,6 @@ body {
   color: var(--rg-amarelo);
 }
 
-.navbar-toggler {
-  min-width: var(--rg-toque);
-  min-height: var(--rg-toque);
-  border-width: 2px;
-}
-
-.navbar .nav-link {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: var(--rg-toque);
-  font-weight: 500;
-  border-radius: 8px;
-  background: none;
-  border: 0;
-}
-
-.navbar .nav-link.active {
-  color: var(--rg-amarelo);
-  box-shadow: inset 0 -3px 0 var(--rg-amarelo);
-}
-
 .saudacao {
   display: inline-flex;
   align-items: center;
@@ -239,30 +216,13 @@ body {
   white-space: nowrap;
 }
 
-.dropdown-menu {
-  --bs-dropdown-bg: var(--rg-superficie-alta);
-  --bs-dropdown-border-color: var(--rg-borda);
-  --bs-dropdown-link-color: var(--rg-texto);
-  --bs-dropdown-link-hover-bg: var(--rg-borda);
-  --bs-dropdown-link-hover-color: #fff;
-  --bs-dropdown-link-active-bg: var(--rg-amarelo);
-  --bs-dropdown-link-active-color: var(--rg-fundo);
-  --bs-dropdown-item-padding-y: 0.65rem;
-}
-
 .btn-carrinho {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--rg-toque);
-  color: var(--rg-texto);
-  border: 2px solid var(--rg-borda);
-}
-
-.btn-carrinho:hover {
-  color: var(--rg-amarelo);
-  border-color: var(--rg-amarelo);
+  --bs-btn-color: var(--rg-texto);
+  --bs-btn-border-color: var(--rg-borda);
+  --bs-btn-hover-color: var(--rg-amarelo);
+  --bs-btn-hover-border-color: var(--rg-amarelo);
+  --bs-btn-active-color: var(--rg-amarelo);
+  --bs-btn-active-border-color: var(--rg-amarelo);
 }
 
 .contador-carrinho {
@@ -280,30 +240,85 @@ body {
   border-radius: 999px;
 }
 
-.btn-carrinho .contador-carrinho {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-}
-
-.contador-vazio {
-  color: var(--rg-texto-suave);
-  background: var(--rg-superficie-alta);
-}
-
-@media (max-width: 991.98px) {
-  .navbar-collapse {
-    padding: 0.75rem 0 0.5rem;
+/* No celular o topo fica só com o símbolo da marca e os botões sem texto longo. */
+@media (max-width: 575.98px) {
+  .topo .logo-nome,
+  .topo-texto-longo {
+    display: none;
   }
 
-  .navbar-nav {
-    gap: 0.25rem;
+  .topo-conta .btn {
+    --bs-btn-padding-x: 0.8rem;
   }
+}
 
-  .navbar-nav + .navbar-nav {
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--rg-borda);
+/* Menu das seções: uma cápsula que fica presa no alto da tela enquanto a página rola.
+   A faixa em volta não recebe cliques; só a cápsula. */
+.menu-flutuante {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 1020;
+  display: flex;
+  justify-content: center;
+  padding: 0.25rem 0.75rem 0.5rem;
+  pointer-events: none;
+}
+
+.menu-flutuante-lista {
+  display: flex;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.35rem;
+  margin: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+  background: rgba(28, 26, 61, 0.88);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--rg-borda);
+  border-radius: 999px;
+  box-shadow:
+    0 6px 0 var(--rg-sombra),
+    0 14px 30px rgba(7, 6, 20, 0.55);
+}
+
+.menu-flutuante-lista::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-flutuante-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--rg-toque);
+  padding: 0 1.1rem;
+  font-weight: 600;
+  color: var(--rg-texto);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.menu-flutuante-link:hover {
+  color: var(--rg-amarelo);
+}
+
+.menu-flutuante-link:focus-visible {
+  outline-offset: -3px;
+  border-radius: 999px;
+}
+
+/* Seção atual: preenchida de amarelo, como a ação principal. */
+.menu-flutuante-link.active,
+.menu-flutuante-link.active:hover {
+  color: #1a1500;
+  background: var(--rg-amarelo);
+}
+
+@media (max-width: 575.98px) {
+  .menu-flutuante-link {
+    padding: 0 0.85rem;
+    font-size: 0.95rem;
   }
 }
 
@@ -542,7 +557,94 @@ legend.form-label {
 }
 
 .filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   margin-bottom: 1.25rem;
+}
+
+.filtros-busca {
+  max-width: 560px;
+}
+
+.filtros-limpar {
+  align-self: flex-start;
+}
+
+/* Filtro em botões: o nome do filtro à esquerda e as opções em cápsulas. */
+.filtro-opcoes {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+}
+
+.filtro-opcoes-titulo {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--rg-texto-suave);
+}
+
+.filtro-opcoes-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.opcao-filtro {
+  min-height: 40px;
+  padding: 0 0.95rem;
+  font-weight: 500;
+  color: var(--rg-texto);
+  background: var(--rg-fundo-fundo);
+  border: 2px solid var(--rg-borda);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.opcao-filtro:hover {
+  color: var(--rg-amarelo);
+  border-color: var(--rg-amarelo);
+}
+
+.opcao-filtro:focus-visible {
+  border-radius: 999px;
+}
+
+.opcao-filtro[aria-pressed='true'] {
+  font-weight: 700;
+  color: #1a1500;
+  background: var(--rg-amarelo);
+  border-color: var(--rg-amarelo);
+}
+
+/* No celular o nome do filtro sobe e as opções rolam de lado, em uma linha só. */
+@media (max-width: 575.98px) {
+  .filtro-opcoes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .filtro-opcoes-titulo {
+    min-height: 0;
+  }
+
+  .filtro-opcoes-lista {
+    flex-wrap: nowrap;
+    padding: 3px 3px 0.4rem;
+    margin: 0 -3px;
+    overflow-x: auto;
+  }
+
+  .opcao-filtro {
+    min-height: var(--rg-toque);
+  }
 }
 
 .aviso {
@@ -785,6 +887,51 @@ legend.form-label {
   overflow: hidden;
 }
 
+.vitrine-conteudo {
+  position: relative;
+  z-index: 1;
+}
+
+/* Três capas inclinadas à direita, como caixas empilhadas no balcão. Só em telas largas. */
+.vitrine-capas {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .vitrine-capas {
+    position: absolute;
+    top: 50%;
+    right: 2.5rem;
+    display: flex;
+    align-items: center;
+    transform: translateY(-50%);
+  }
+
+  .vitrine-capas img {
+    width: 132px;
+    height: 176px;
+    object-fit: cover;
+    border: 3px solid var(--rg-texto);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 rgba(7, 6, 20, 0.6);
+  }
+
+  .vitrine-capas img:nth-child(1) {
+    transform: rotate(-8deg) translateY(10px);
+  }
+
+  .vitrine-capas img:nth-child(2) {
+    position: relative;
+    z-index: 1;
+    margin-inline: -1.75rem;
+    transform: translateY(-8px);
+  }
+
+  .vitrine-capas img:nth-child(3) {
+    transform: rotate(8deg) translateY(10px);
+  }
+}
+
 .vitrine-chamada {
   display: inline-block;
   margin-bottom: 0.9rem;
@@ -861,9 +1008,14 @@ legend.form-label {
   top: 0.6rem;
 }
 
-.card-jogo-capa .etiqueta-plataforma {
-  left: 0.6rem;
-  max-width: calc(100% - 1.2rem);
+/* No cartão a capa é mais alta, para a foto da caixa aparecer inteira. */
+.card-jogo-capa .capa-jogo {
+  aspect-ratio: 4 / 3;
+}
+
+.card-jogo-plataforma {
+  align-self: flex-start;
+  margin-bottom: 0.6rem;
 }
 
 .card-jogo-capa .etiqueta-esgotado {
@@ -932,6 +1084,29 @@ legend.form-label {
   text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
 }
 
+/* Capa com foto: a foto inteira por cima e a mesma foto, desfocada, no fundo. */
+.capa-jogo-foto {
+  background: var(--rg-fundo-fundo);
+}
+
+.capa-jogo-fundo {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(16px) brightness(0.5) saturate(1.3);
+}
+
+.capa-jogo-imagem {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 5%;
+  object-fit: contain;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.45));
+}
+
 .capa-jogo-grande {
   aspect-ratio: 4 / 3;
   border: 2px solid var(--rg-borda);
@@ -954,6 +1129,133 @@ legend.form-label {
 
 .capa-jogo-pequena .capa-jogo-iniciais {
   display: none;
+}
+
+.capa-jogo-pequena .capa-jogo-imagem {
+  padding: 4px;
+  filter: none;
+}
+
+/* Capa em pé, usada no leque de capas da página de gêneros. */
+.capa-jogo-leque {
+  width: 78px;
+  flex-shrink: 0;
+  aspect-ratio: 3 / 4;
+  border: 2px solid var(--rg-texto);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 rgba(7, 6, 20, 0.6);
+}
+
+.capa-jogo-leque .capa-jogo-iniciais {
+  display: none;
+}
+
+.capa-jogo-leque .capa-jogo-imagem {
+  padding: 0;
+  object-fit: cover;
+  filter: none;
+}
+
+/* --- Gêneros ------------------------------------------------------------ */
+
+.texto-apoio {
+  max-width: 60ch;
+  margin: -0.5rem 0 1.5rem;
+  color: var(--rg-texto-suave);
+}
+
+.grade-de-generos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cartao-genero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.5rem 1.25rem 1.25rem;
+  color: var(--rg-texto);
+  text-decoration: none;
+  background: var(--rg-superficie);
+  border: 2px solid var(--rg-borda);
+  border-radius: var(--rg-raio);
+  box-shadow: 6px 6px 0 var(--rg-sombra);
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.cartao-genero:hover,
+.cartao-genero:focus-visible {
+  color: var(--rg-texto);
+  transform: translate(-2px, -2px);
+  border-color: var(--rg-amarelo);
+  box-shadow: 8px 8px 0 var(--rg-sombra);
+}
+
+/* Leque: as capas dos primeiros jogos do gênero, abertas como cartas na mão. */
+.cartao-genero-capas {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 124px;
+  margin-bottom: 1rem;
+}
+
+.cartao-genero-capas .capa-jogo + .capa-jogo {
+  margin-left: -1.25rem;
+}
+
+/* Gênero sem jogos: um controle apagado ocupa o lugar das capas. */
+.cartao-genero-sem-capas {
+  align-items: center;
+  color: var(--rg-borda);
+}
+
+.cartao-genero-capas .capa-jogo:nth-child(1) {
+  transform: rotate(-9deg);
+  transform-origin: bottom center;
+}
+
+.cartao-genero-capas .capa-jogo:nth-child(2) {
+  z-index: 1;
+  transform: translateY(-8px);
+}
+
+.cartao-genero-capas .capa-jogo:nth-child(3) {
+  transform: rotate(9deg);
+  transform-origin: bottom center;
+}
+
+/* Com uma capa só, ela fica reta; com duas, abrem para os lados. */
+.cartao-genero-capas .capa-jogo:only-child {
+  transform: none;
+}
+
+.cartao-genero-capas .capa-jogo:nth-child(2):last-child {
+  transform: rotate(9deg);
+  transform-origin: bottom center;
+}
+
+.cartao-genero-nome {
+  font-family: var(--rg-fonte-titulo);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cartao-genero:hover .cartao-genero-nome {
+  color: var(--rg-amarelo);
+}
+
+.cartao-genero-total {
+  color: var(--rg-texto-suave);
+  font-size: 0.95rem;
 }
 
 /* --- Detalhe do jogo ---------------------------------------------------- */

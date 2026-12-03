@@ -72,7 +72,7 @@ function Detalhe({ jogo }) {
 
       <article className="row g-4 g-lg-5 detalhe-jogo">
         <div className="col-12 col-md-5">
-          <CapaJogo nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} tamanho="grande" />
+          <CapaJogo id={jogo.id} nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} tamanho="grande" />
         </div>
 
         <div className="col-12 col-md-7">

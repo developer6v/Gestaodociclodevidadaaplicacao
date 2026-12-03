@@ -4,6 +4,7 @@ import Layout from './components/Layout.jsx'
 import RotaProtegida from './components/RotaProtegida.jsx'
 import Catalogo from './pages/Catalogo/Catalogo.jsx'
 import DetalheJogo from './pages/Catalogo/DetalheJogo.jsx'
+import Generos from './pages/Catalogo/Generos.jsx'
 import Login from './pages/Login/Login.jsx'
 import Cadastro from './pages/Login/Cadastro.jsx'
 import Carrinho from './pages/Compras/Carrinho.jsx'
@@ -19,6 +20,7 @@ export default function App() {
       <Route element={<Layout />}>
         {/* Rotas públicas */}
         <Route index element={<Catalogo />} />
+        <Route path="generos" element={<Generos />} />
         <Route path="jogos/:id" element={<DetalheJogo />} />
         <Route path="login" element={<Login />} />
         <Route path="cadastro" element={<Cadastro />} />
